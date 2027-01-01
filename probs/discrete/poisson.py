@@ -1,5 +1,6 @@
 import math
 from dataclasses import dataclass
+from typing import override
 
 from probs.discrete.rv import DiscreteRV
 
@@ -21,18 +22,23 @@ class Poisson(DiscreteRV):
 
     lambda_: float = 0
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         return math.floor(self.lambda_)
 
+    @override
     def expectation(self) -> float:
         return self.lambda_
 
+    @override
     def variance(self) -> float:
         return self.lambda_
 
+    @override
     def pdf(self, x: float) -> float:
         k = int(x)
-        return self.lambda_**k * math.exp(-self.lambda_) / math.factorial(k)
+        return float(self.lambda_**k) * math.exp(-self.lambda_) / math.factorial(k)

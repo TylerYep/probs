@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import override
 
 from scipy.stats import beta  # type: ignore[import-untyped]
 
@@ -30,12 +31,15 @@ class Beta(ContinuousRV):
         if self.alpha < 0 or self.beta < 0:
             raise ValueError("α and β must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"Beta(α={self.alpha}, β={self.beta})"
 
+    @override
     def median(self) -> float:
         return (self.alpha - (1 / 3)) / (self.alpha + self.beta - 2 / 3)
 
+    @override
     def mode(self) -> float:
         if self.alpha <= 1 or self.beta > 1:
             return 0
@@ -49,13 +53,16 @@ class Beta(ContinuousRV):
             return 0
         return (self.alpha - 1) / (self.alpha + self.beta - 2)
 
+    @override
     def expectation(self) -> float:
         return self.alpha / (self.alpha + self.beta)
 
+    @override
     def variance(self) -> float:
         return (self.alpha * self.beta) / (
             ((self.alpha + self.beta) ** 2) * (self.alpha + self.beta + 1)
         )
 
+    @override
     def pdf(self, x: float) -> float:
         return float(beta.pdf(x, self.alpha, self.beta))

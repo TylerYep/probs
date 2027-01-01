@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # from typing import Any, Iterable, Sequence
-from typing import cast, no_type_check
+from typing import cast, no_type_check, override
 
 import numpy as np
 
@@ -25,6 +25,7 @@ class ContinuousRV(RandomVariable):
     """
 
     @no_type_check
+    @override
     def __add__(self, other: object) -> ContinuousRV:
         if isinstance(other, ContinuousRV):
             other_var = other
@@ -43,6 +44,7 @@ class ContinuousRV(RandomVariable):
         return cast("ContinuousRV", super().__add__(other))
 
     @no_type_check
+    @override
     def __sub__(self, other: object) -> ContinuousRV:
         if isinstance(other, ContinuousRV):
             result = type(self)()
@@ -60,6 +62,7 @@ class ContinuousRV(RandomVariable):
         return cast("ContinuousRV", super().__sub__(other))
 
     @no_type_check
+    @override
     def __mul__(self, other: object) -> ContinuousRV:
         if isinstance(other, ContinuousRV):
             result = type(self)()
@@ -81,6 +84,7 @@ class ContinuousRV(RandomVariable):
         return cast("ContinuousRV", super().__mul__(other))
 
     @no_type_check
+    @override
     def __truediv__(self, other: object) -> ContinuousRV:
         if isinstance(other, ContinuousRV):
             result = type(self)()
@@ -100,21 +104,27 @@ class ContinuousRV(RandomVariable):
             return result
         return cast("ContinuousRV", super().__truediv__(other))
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         raise NotImplementedError
 
+    @override
     def expectation(self) -> float:
         raise NotImplementedError
 
+    @override
     def variance(self) -> float:
         raise NotImplementedError
 
+    @override
     def pdf(self, x: float) -> float:
         raise NotImplementedError
 
+    @override
     def cdf(self, x: float) -> float:
         """
         General implementation of the cdf function, which may be overridden

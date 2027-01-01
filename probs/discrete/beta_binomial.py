@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import override
 
 from scipy.stats import betabinom  # type: ignore[import-untyped]
 
@@ -40,15 +41,19 @@ class BetaBinomial(DiscreteRV):
         if self.alpha < 0 or self.beta < 0:
             raise ValueError("α and β must be greater than 0.")
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         raise NotImplementedError
 
+    @override
     def expectation(self) -> float:
         return self.n * self.alpha / (self.alpha + self.beta)
 
+    @override
     def variance(self) -> float:
         return (
             self.n
@@ -58,10 +63,12 @@ class BetaBinomial(DiscreteRV):
             / ((self.alpha + self.beta) ** 2 * (self.alpha + self.beta + 1))
         )
 
+    @override
     def pdf(self, x: float) -> float:
         k = int(x)
         return float(betabinom.pmf(k, self.n, self.alpha, self.beta))
 
+    @override
     def cdf(self, x: float) -> float:
         k = int(x)
         return float(betabinom.cdf(k, self.n, self.alpha, self.beta))

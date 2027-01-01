@@ -1,5 +1,6 @@
 import math
 from dataclasses import dataclass
+from typing import override
 
 from probs.continuous.rv import ContinuousRV
 
@@ -25,23 +26,30 @@ class Exponential(ContinuousRV):
         if self.lambda_ <= 0:
             raise ValueError("λ must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"Exponential(λ={self.lambda_})"
 
+    @override
     def median(self) -> float:
         return math.log(2) / self.lambda_
 
+    @override
     def mode(self) -> float:
         return 0
 
+    @override
     def expectation(self) -> float:
         return 1 / self.lambda_
 
+    @override
     def variance(self) -> float:
         return 1 / self.lambda_**2
 
+    @override
     def pdf(self, x: float) -> float:
         return self.lambda_ * math.exp(-self.lambda_ * x)
 
+    @override
     def cdf(self, x: float) -> float:
         return 1 - math.exp(-self.lambda_ * x)

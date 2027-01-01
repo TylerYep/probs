@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import override
 
 from scipy.stats import invgamma  # type: ignore[import-untyped]
 
@@ -29,25 +30,32 @@ class InverseGamma(ContinuousRV):
         if self.alpha < 0 or self.beta < 0:
             raise ValueError("α and β must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"InverseGamma(α={self.alpha}, β={self.beta})"
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         return self.beta / (self.alpha + 1)
 
+    @override
     def expectation(self) -> float:
         return self.beta / (self.alpha - 1)
 
+    @override
     def variance(self) -> float:
         return self.beta**2 / ((self.alpha - 1) ** 2 * (self.alpha - 2))
 
+    @override
     def pdf(self, x: float) -> float:
         # TODO: where is self.beta
         return float(invgamma.pdf(x, self.alpha))
 
+    @override
     def cdf(self, x: float) -> float:
         # TODO: where is self.beta
         return float(invgamma.cdf(x, self.alpha))

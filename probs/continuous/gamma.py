@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import override
 
 from scipy.stats import gamma  # type: ignore[import-untyped]
 
@@ -31,26 +32,33 @@ class Gamma(ContinuousRV):
         if self.alpha < 0 or self.beta < 0:
             raise ValueError("α and β must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"Gamma(α={self.alpha}, β={self.beta})"
 
+    @override
     def median(self) -> float:
         # No simple closed form
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         return (self.alpha - 1) / self.beta
 
+    @override
     def expectation(self) -> float:
         return self.alpha / self.beta
 
+    @override
     def variance(self) -> float:
         return self.alpha / self.beta**2
 
+    @override
     def pdf(self, x: float) -> float:
         # TODO: this is incorrect - missing self.beta
         return float(gamma.pdf(x, self.alpha))
 
+    @override
     def cdf(self, x: float) -> float:
         # TODO: this is incorrect - missing self.beta
         return float(gamma.cdf(x, self.alpha))

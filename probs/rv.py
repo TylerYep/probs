@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import override
 
 from probs.floats import ApproxFloat
 
@@ -55,8 +56,8 @@ class RandomVariable:
     def __add__(self, other: object) -> RandomVariable:
         if isinstance(other, int | float):
             result = type(self)()
-            result.pdf = lambda z: self.pdf(z + other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
-            result.cdf = lambda z: self.cdf(z + other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
+            result.pdf = lambda x: self.pdf(x + other)  # type: ignore[method-assign]
+            result.cdf = lambda x: self.cdf(x + other)  # type: ignore[method-assign]
             result.expectation = lambda: self.expectation() + other  # type: ignore[method-assign,operator,unused-ignore]
             result.variance = self.variance  # type: ignore[method-assign]
             return result
@@ -70,8 +71,8 @@ class RandomVariable:
     def __mul__(self, other: object) -> RandomVariable:
         if isinstance(other, int | float):
             result = type(self)()
-            result.pdf = lambda z: self.pdf(z * other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
-            result.cdf = lambda z: self.cdf(z * other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
+            result.pdf = lambda x: self.pdf(x * other)  # type: ignore[method-assign]
+            result.cdf = lambda x: self.cdf(x * other)  # type: ignore[method-assign]
             result.expectation = lambda: self.expectation() * other  # type: ignore[method-assign,operator,unused-ignore]
             result.variance = lambda: self.variance() * other**2  # type: ignore[method-assign,operator,unused-ignore]
             return result
@@ -85,8 +86,8 @@ class RandomVariable:
     def __pow__(self, other: object) -> RandomVariable:
         if isinstance(other, int | float):
             result = type(self)()
-            result.pdf = lambda z: self.pdf(z**other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
-            result.cdf = lambda z: self.cdf(z**other)  # type: ignore[assignment,method-assign,operator,unused-ignore]
+            result.pdf = lambda x: self.pdf(float(x**other))  # type: ignore[method-assign]
+            result.cdf = lambda x: self.cdf(float(x**other))  # type: ignore[method-assign]
             result.expectation = lambda: (_ for _ in ()).throw(  # type: ignore[method-assign]
                 # lambda: exp(log(self) * other).expectation()
                 NotImplementedError("Expectation cannot be implemented for division.")
@@ -112,16 +113,19 @@ class RandomVariable:
     def __rpow__(self, other: object) -> RandomVariable:
         return self**other
 
-    def __eq__(self, other: object) -> Event:  # type: ignore[override]
+    @override
+    def __eq__(self, other: object) -> Event:  # ty: ignore[incompatible-method-override]
         """By default, the probabilty of equality is 0."""
         if isinstance(other, int | float | RandomVariable):
             return Event(0)
         return NotImplemented
 
+    @override
     def __hash__(self) -> int:
         return 0
 
-    def __ne__(self, other: object) -> Event:  # type: ignore[override]
+    @override
+    def __ne__(self, other: object) -> Event:  # ty: ignore[incompatible-method-override]
         return Event(1 - (self == other).probabilty)
 
     def __lt__(self, other: object) -> Event:

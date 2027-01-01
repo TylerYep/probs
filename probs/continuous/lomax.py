@@ -1,6 +1,6 @@
 import math
 from dataclasses import dataclass
-from typing import cast
+from typing import cast, override
 
 from probs.continuous.rv import ContinuousRV
 
@@ -25,20 +25,25 @@ class Lomax(ContinuousRV):
         if self.lambda_ <= 0 or self.alpha <= 0:
             raise ValueError("λ and α must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"Lomax(λ={self.lambda_}, α={self.alpha})"
 
+    @override
     def median(self) -> float:
         return self.lambda_ * float(2 ** (1 / self.alpha) - 1)
 
+    @override
     def mode(self) -> float:
         return 0
 
+    @override
     def expectation(self) -> float:
         if self.alpha <= 1:
             raise RuntimeError("Undefined for α > 1")
         return self.lambda_ / (self.alpha - 1)
 
+    @override
     def variance(self) -> float:
         if self.alpha > 2:
             return (self.alpha * self.lambda_**2) / (
@@ -48,10 +53,12 @@ class Lomax(ContinuousRV):
             return math.inf
         raise RuntimeError("Undefined for α <= 1")
 
+    @override
     def pdf(self, x: float) -> float:
         y = (self.alpha / self.lambda_) * (1 + x / self.lambda_) ** -(self.alpha + 1)
         return cast("float", y)
 
+    @override
     def cdf(self, x: float) -> float:
         y = 1 - (1 + x / self.lambda_) ** -self.alpha
         return cast("float", y)

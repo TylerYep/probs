@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import override
 
 from scipy.stats import nbinom  # type: ignore[import-untyped]
 
@@ -31,24 +32,30 @@ class NegativeBinomial(DiscreteRV):
         if self.r <= 0:
             raise ValueError("r must be greater than 0.")
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def mode(self) -> float:
         if self.r <= 1:
             return 0
         return self.p * (self.r - 1) / (1 - self.p)
 
+    @override
     def expectation(self) -> float:
         return self.p * self.r / (1 - self.p)
 
+    @override
     def variance(self) -> float:
         return self.p * self.r / (1 - self.p) ** 2
 
+    @override
     def pdf(self, x: float) -> float:
         k = int(x)
         return float(nbinom.pmf(k, self.r, self.p))
 
+    @override
     def cdf(self, x: float) -> float:
         k = int(x)
         return float(nbinom.cdf(k, self.r, self.p))

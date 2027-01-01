@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import operator
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast, override
 
 from probs.floats import ApproxFloat
 from probs.rv import Event, RandomVariable
@@ -17,6 +17,7 @@ T = TypeVar("T")
 class DiscreteRV(RandomVariable):
     pmf: dict[Any, float] = field(default_factory=dict)
 
+    @override
     def __add__(self, other: object) -> DiscreteRV:
         if isinstance(other, DiscreteRV):
             result = type(self)()
@@ -27,6 +28,7 @@ class DiscreteRV(RandomVariable):
             return result
         return cast("DiscreteRV", super().__add__(other))
 
+    @override
     def __sub__(self, other: object) -> DiscreteRV:
         if isinstance(other, DiscreteRV):
             result = type(self)()
@@ -36,6 +38,7 @@ class DiscreteRV(RandomVariable):
             return result
         return cast("DiscreteRV", super().__sub__(other))
 
+    @override
     def __mul__(self, other: object) -> DiscreteRV:
         if isinstance(other, DiscreteRV):
             result = type(self)()
@@ -52,6 +55,7 @@ class DiscreteRV(RandomVariable):
             return result
         return cast("DiscreteRV", super().__mul__(other))
 
+    @override
     def __truediv__(self, other: object) -> DiscreteRV:
         if isinstance(other, DiscreteRV):
             result = type(self)()
@@ -65,7 +69,8 @@ class DiscreteRV(RandomVariable):
             return result
         return cast("DiscreteRV", super().__truediv__(other))
 
-    def __eq__(self, other: object) -> Event:  # type: ignore[override]
+    @override
+    def __eq__(self, other: object) -> Event:
         """
         Discrete Variables can be compare using equality operators to form Events,
         e.g. P(A == B) or P(A == 1).
@@ -76,6 +81,7 @@ class DiscreteRV(RandomVariable):
             return Event((self - other).pdf(0))
         return NotImplemented
 
+    @override
     def __hash__(self) -> int:
         return hash(self.pmf)
 
@@ -94,18 +100,23 @@ class DiscreteRV(RandomVariable):
         assert sum(self.pmf.values()) == 1
         assert all(a >= 0 for a in self.pmf.values())
 
+    @override
     def mode(self) -> Any:
         return max(self.pmf.items(), key=operator.itemgetter(1))[0]
 
+    @override
     def median(self) -> float:
         raise NotImplementedError
 
+    @override
     def expectation(self) -> float:
         raise NotImplementedError
 
+    @override
     def variance(self) -> float:
         raise NotImplementedError
 
+    @override
     def pdf(self, x: float) -> float:
         """
         General implementation of the pdf function, which may be overridden
@@ -117,6 +128,7 @@ class DiscreteRV(RandomVariable):
         """
         return self.pmf.get(x, 0)
 
+    @override
     def cdf(self, x: float) -> float:
         """
         General implementation of the cdf function, which may be overridden

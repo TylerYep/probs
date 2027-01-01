@@ -1,5 +1,6 @@
 import math
 from dataclasses import dataclass
+from typing import override
 
 from probs.discrete.rv import DiscreteRV
 
@@ -20,22 +21,28 @@ class Geometric(DiscreteRV):
 
     p: float = 1
 
+    @override
     def median(self) -> float:
         return math.ceil(-1 / math.log2(1 - self.p))
 
+    @override
     def mode(self) -> float:
         return 1
 
+    @override
     def expectation(self) -> float:
         return 1 / self.p
 
+    @override
     def variance(self) -> float:
         return (1 - self.p) / self.p**2
 
+    @override
     def pdf(self, x: float) -> float:
         k = int(x)
-        return self.p * (1 - self.p) ** (k - 1)
+        return self.p * float((1 - self.p) ** (k - 1))
 
+    @override
     def cdf(self, x: float) -> float:
         k = int(x)
-        return 1 - (1 - self.p) ** k
+        return 1 - float((1 - self.p) ** k)

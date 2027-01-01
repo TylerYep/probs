@@ -1,5 +1,6 @@
 import math
 from dataclasses import dataclass
+from typing import override
 
 from probs.continuous.rv import ContinuousRV
 
@@ -23,24 +24,31 @@ class Laplace(ContinuousRV):
         if self.b <= 0:
             raise ValueError("b must be greater than 0.")
 
+    @override
     def __str__(self) -> str:
         return f"Laplace(μ={self.mu}, b={self.b})"
 
+    @override
     def median(self) -> float:
         return self.mu
 
+    @override
     def mode(self) -> float:
         return self.mu
 
+    @override
     def expectation(self) -> float:
         return self.mu
 
+    @override
     def variance(self) -> float:
         return 2 * self.b**2
 
+    @override
     def pdf(self, x: float) -> float:
         return 1 / (2 * self.b) * math.exp(-abs(x - self.mu) / self.b)
 
+    @override
     def cdf(self, x: float) -> float:
         if x < self.mu:
             return 0.5 * math.exp((x - self.mu) / self.b)
